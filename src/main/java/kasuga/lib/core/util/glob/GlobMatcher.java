@@ -32,18 +32,6 @@ public class GlobMatcher {
         }
     }
 
-    public List<List<String>> match(
-            Function<List<String>, List<String>> listProvider,
-            Predicate<List<String>> willNext,
-            boolean next,
-            GlobTreeNode currentNode,
-            LinkedList<String> currentPath
-    ){
-        // Keep signature-compatible with the original recursive method. We ignore the old tree node and currentPath here.
-        if (!next) return List.of();
-        return match(listProvider, willNext);
-    }
-
     public List<List<String>> match(Function<List<String>, List<String>> listProvider, Predicate<List<String>> willNext){
         Deque<List<String>> stack = new ArrayDeque<>();
         List<List<String>> result = new ArrayList<>();
